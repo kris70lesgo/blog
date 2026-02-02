@@ -1,0 +1,27 @@
+---
+title: "Perforated Vision Pro (Hackathon Project)"
+publishedAt: "2026-01-15"
+summary: "Architected a modified ResNet-50 training pipeline integrating biologically inspired dendritic neural plasticity, achieving 75.4% relative accuracy gain on CIFAR-100."
+---
+
+## Overview
+
+Architected a modified ResNet-50 training pipeline integrating biologically inspired dendritic neural plasticity, enabling dynamic architectural restructuring during training; improved CIFAR-100 validation accuracy from 35.0% to 61.4% (+75.4% relative gain, 40.6% error reduction) without increasing parameter count.
+
+## Key Achievements
+
+- **Biologically Inspired Architecture**: Integrated dendritic neural plasticity mechanisms into ResNet-50
+- **Significant Performance Gain**: Improved validation accuracy by 75.4% relative gain (35.0% → 61.4%)
+- **Efficiency**: Achieved error reduction of 40.6% without increasing parameter count
+- **Innovative Training Framework**: Engineered cyclical optimization framework using perforated backpropagation
+
+## Technical Implementation
+
+Engineered a cyclical optimization framework in PyTorch using perforated backpropagation and performance-plateau detection, validated through deterministic experiments and Weights & Biases sweeps to isolate causal accuracy gains under fixed compute constraints.
+
+### Technologies Used
+
+- PyTorch
+- Weights & Biases
+- ResNet-50 Architecture
+- CIFAR-100 Dataset
