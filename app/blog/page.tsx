@@ -1,29 +1,68 @@
-export const metadata = {
-  title: 'Blog',
-  description: 'Read my blog.',
-}
+import { Header } from "@/components/header"
+import { Card } from "@/components/ui/card"
+import { Calendar, Clock, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import { blogPosts } from "@/lib/blog-data"
 
-export default function Page() {
+export default function BlogPage() {
   return (
-    <section>
-      <h1 className="font-semibold text-2xl mb-8 tracking-tighter">My Blog</h1>
-      <a
-        className="flex items-center gap-2 text-neutral-900 dark:text-neutral-100 hover:text-neutral-600 dark:hover:text-neutral-400 transition-all"
-        href="https://medium.com/@krishk7/auditable-compute-monitoring-frontier-training-runs-without-access-to-model-weights-cee8298db92f"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
-        </svg>
-        <span className="tracking-tight">Auditable Compute: Monitoring Frontier Training Runs Without Access to Model Weights</span>
-      </a>
-    </section>
+    <div className="min-h-screen bg-[#f7f5f3]">
+      <Header />
+      <main>
+        <section className="w-full py-20 bg-[#f7f5f3]">
+          <div className="max-w-[1060px] mx-auto px-4">
+            <div className="space-y-6 max-w-3xl">
+              <h1 className="text-5xl md:text-6xl font-serif text-[#37322f] leading-tight text-balance">
+                Insights on AI Policy & Governance
+              </h1>
+              <p className="text-xl text-[#37322f]/70 leading-relaxed">
+                Analysis on compute governance, export controls, strategic competition,
+                and the policy mechanisms shaping frontier AI development.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="w-full py-20 bg-white">
+          <div className="max-w-[1060px] mx-auto px-4">
+            <div className="grid md:grid-cols-2 gap-8">
+              {blogPosts.map((post) => (
+                <Link key={post.id} href={`/blog/${post.id}`}>
+                  <Card className="overflow-hidden border-[#37322f]/10 hover:shadow-lg transition-all hover:-translate-y-1 bg-white h-full">
+                    <div className="p-6 space-y-4">
+                      <div className="flex items-center gap-3 text-sm">
+                        <span className="px-3 py-1 bg-[#f7f5f3] text-[#37322f] rounded-full font-medium">
+                          {post.category}
+                        </span>
+                        <div className="flex items-center gap-2 text-[#37322f]/60">
+                          <Calendar className="w-4 h-4" />
+                          <span>{post.date}</span>
+                        </div>
+                      </div>
+                      <h2 className="text-2xl font-semibold text-[#37322f] leading-tight hover:text-[#37322f]/70 transition-colors">
+                        {post.title}
+                      </h2>
+                      <p className="text-[#37322f]/70 leading-relaxed">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center justify-between pt-2">
+                        <div className="flex items-center gap-2 text-sm text-[#37322f]/60">
+                          <Clock className="w-4 h-4" />
+                          <span>{post.readTime}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-[#37322f] font-medium">
+                          <span>Read more</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   )
 }
